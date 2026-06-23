@@ -1,12 +1,23 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  templateUrl: './app.html'
 })
 export class App {
-  protected readonly title = signal('Frontend');
+
+  weather = signal<any>(null);
+
+  constructor(private http: HttpClient) {
+    this.loadWeather();
+  }
+
+  loadWeather() {
+    this.http.get('http://localhost:5278/api/weather')
+      .subscribe(data => {
+        this.weather.set(data);
+      });
+  }
 }
